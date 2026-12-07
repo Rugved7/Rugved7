@@ -208,6 +208,105 @@ def update_writing(limit=5):
     print(f"writing: {len(lines)} post(s){' (README updated)' if new != readme else ''}")
 
 
+# ─────────────────────────────── quote of the day ───────────────────────────────
+# Each quote is attributed with its source. Rotates daily.
+QUOTES = [
+    ("A distributed system is one in which the failure of a computer you didn't even know existed can render your own computer unusable.",
+     "Leslie Lamport", "email to a DEC SRC bulletin board, 1987"),
+    ("Simplicity is prerequisite for reliability.",
+     "Edsger W. Dijkstra", "EWD498, 1975"),
+    ("Everything fails, all the time.",
+     "Werner Vogels", "CTO, Amazon"),
+    ("Data dominates. If you've chosen the right data structures and organized things well, the algorithms will almost always be self-evident.",
+     "Rob Pike", "Notes on Programming in C, 1989"),
+    ("We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil.",
+     "Donald Knuth", "Structured Programming with go to Statements, 1974"),
+    ("There are only two hard things in Computer Science: cache invalidation and naming things.",
+     "Phil Karlton", ""),
+    ("All problems in computer science can be solved by another level of indirection.",
+     "David Wheeler", ""),
+    ("Adding manpower to a late software project makes it later.",
+     "Fred Brooks", "The Mythical Man-Month, 1975"),
+]
+
+
+def replace_block(name: str, block: str) -> bool:
+    path = os.path.join(ROOT, "README.md")
+    readme = open(path, encoding="utf-8").read()
+    pat = rf"(<!-- {name}:START -->\n).*?(<!-- {name}:END -->)"
+    new = re.sub(pat, lambda m: m.group(1) + block + m.group(2), readme, flags=re.S)
+    if new != readme:
+        open(path, "w", encoding="utf-8").write(new)
+    return new != readme
+
+
+def update_quote(today=None):
+    today = today or dt.date.today()
+    text, who, src = QUOTES[today.toordinal() % len(QUOTES)]
+    block = f"> *{esc(text)}*\n>\n> <sub>— {who}{', ' + src if src else ''}</sub>\n"
+    changed = replace_block("QUOTE", block)
+    print(f"quote: {who}{' (README updated)' if changed else ''}")
+
+
+# ─────────────────────────────── recently shipped ───────────────────────────────
+LOW_SIGNAL = re.compile(r"^(initial commit|first commit|update readme|create readme|merge (pull request|branch)|wip\b)", re.I)
+
+
+def gh(path: str):
+    headers = {"User-Agent": "profile-builder", "Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    with urllib.request.urlopen(urllib.request.Request(f"https://api.github.com{path}", headers=headers), timeout=30) as r:
+        return json.load(r)
+
+
+def month(iso: str) -> str:
+    return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).strftime("%b %Y")
+
+
+def update_recent(n_commits=4, n_releases=3):
+    repos = [r for r in gh(f"/users/{LOGIN}/repos?sort=pushed&per_page=30&type=owner")
+             if not r["fork"] and r["name"] != LOGIN]
+
+    releases = []
+    for r in repos[:12]:
+        try:
+            for rel in gh(f"/repos/{LOGIN}/{r['name']}/releases?per_page=5"):
+                if not rel["prerelease"] and not rel["draft"]:
+                    releases.append((rel["published_at"], rel["name"] or f"{r['name']} {rel['tag_name']}", rel["html_url"]))
+                    break
+        except Exception:
+            pass
+    releases.sort(reverse=True)
+
+    commits = []
+    for r in repos:
+        if len(commits) >= n_commits:
+            break
+        try:
+            c = gh(f"/repos/{LOGIN}/{r['name']}/commits?per_page=5")
+        except Exception:
+            continue
+        for item in c:
+            msg = item["commit"]["message"].splitlines()[0].strip()
+            if msg and not LOW_SIGNAL.match(msg):
+                commits.append((r["name"], r["html_url"], msg, item["commit"]["committer"]["date"], item["html_url"]))
+                break
+
+    rel_md = "<br><br>".join(f'<a href="{u}">{esc(name)}</a> <sub>· {month(when)}</sub>' for when, name, u in releases[:n_releases]) or "<sub>Nothing tagged yet.</sub>"
+    com_md = "<br><br>".join(
+        f'<a href="{repo_url}"><b>{esc(repo)}</b></a> <sub>· {month(when)}</sub><br><a href="{c_url}"><sub>{esc(msg[:72])}</sub></a>'
+        for repo, repo_url, msg, when, c_url in commits) or "<sub>Nothing yet.</sub>"
+    block = (
+        '<table><tr>\n'
+        f'<td valign="top" width="38%">\n\n**Latest releases**\n\n{rel_md}\n\n</td>\n'
+        f'<td valign="top" width="62%">\n\n**Recent commits**\n\n{com_md}\n\n</td>\n'
+        '</tr></table>\n'
+    )
+    changed = replace_block("RECENT", block)
+    print(f"recent: {len(releases)} release(s), {len(commits)} commit(s){' (README updated)' if changed else ''}")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "header":
@@ -221,6 +320,8 @@ def main():
             open(os.path.join(ROOT, f"dist/stats-{th}.svg"), "w").write(stats_card(g, th))
         print(f"stats: {g['total']} contributions, {g['repos']} repos, langs: {', '.join(sorted(g['langs'], key=lambda k: -g['langs'][k])[:5])}")
         update_writing()
+        update_quote()
+        update_recent()
     else:
         sys.exit(__doc__)
 
