@@ -265,8 +265,13 @@ def month(iso: str) -> str:
 
 
 def update_recent(n_commits=4, n_releases=3):
-    repos = [r for r in gh(f"/users/{LOGIN}/repos?sort=pushed&per_page=30&type=owner")
-             if not r["fork"] and r["name"] != LOGIN]
+    errors = 0
+    try:
+        repos = [r for r in gh(f"/users/{LOGIN}/repos?sort=pushed&per_page=30&type=owner")
+                 if not r["fork"] and r["name"] != LOGIN]
+    except Exception as e:
+        print(f"recent: GitHub API unavailable ({e}); keeping the existing section")
+        return
 
     releases = []
     for r in repos[:12]:
@@ -276,7 +281,7 @@ def update_recent(n_commits=4, n_releases=3):
                     releases.append((rel["published_at"], rel["name"] or f"{r['name']} {rel['tag_name']}", rel["html_url"]))
                     break
         except Exception:
-            pass
+            errors += 1
     releases.sort(reverse=True)
 
     commits = []
@@ -286,6 +291,7 @@ def update_recent(n_commits=4, n_releases=3):
         try:
             c = gh(f"/repos/{LOGIN}/{r['name']}/commits?per_page=5")
         except Exception:
+            errors += 1
             continue
         for item in c:
             msg = item["commit"]["message"].splitlines()[0].strip()
@@ -293,6 +299,9 @@ def update_recent(n_commits=4, n_releases=3):
                 commits.append((r["name"], r["html_url"], msg, item["commit"]["committer"]["date"], item["html_url"]))
                 break
 
+    if errors and (not commits or not releases):
+        print(f"recent: {errors} API error(s), results incomplete; keeping the existing section")
+        return
     rel_md = "<br><br>".join(f'<a href="{u}">{esc(name)}</a> <sub>· {month(when)}</sub>' for when, name, u in releases[:n_releases]) or "<sub>Nothing tagged yet.</sub>"
     com_md = "<br><br>".join(
         f'<a href="{repo_url}"><b>{esc(repo)}</b></a> <sub>· {month(when)}</sub><br><a href="{c_url}"><sub>{esc(msg[:72])}</sub></a>'
