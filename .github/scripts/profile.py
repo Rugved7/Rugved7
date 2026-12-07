@@ -18,6 +18,8 @@ import xml.etree.ElementTree as ET
 
 LOGIN = "Rugved7"
 RSS = "https://rugved-batcave.vercel.app/rss.xml"
+# Placeholder posts that shipped with the site template; never listed on the profile.
+SAMPLE_SLUGS = {"connection-pool-lying", "zero-downtime-deploys", "rate-limiting-token-bucket"}
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
@@ -41,7 +43,7 @@ def header(theme: str) -> str:
     facts = [
         ("NOW", "Project Engineer, Wipro · at Cisco"),
         ("BUILDING", "TermAI · a Go API gateway"),
-        ("WRITING", "rugved-batcave.vercel.app/blog"),
+        ("FOCUS", "APIs, gateways, distributed systems"),
     ]
     rows = "".join(
         f'<text x="722" y="{92 + i * 46}" font-family="{MONO}" font-size="14" letter-spacing="1.5" fill="{t["faint"]}">{k}</text>'
@@ -188,17 +190,19 @@ def stats_card(g: dict, theme: str) -> str:
 def update_writing(limit=5):
     with urllib.request.urlopen(urllib.request.Request(RSS, headers={"User-Agent": "profile-builder"}), timeout=30) as r:
         root = ET.fromstring(r.read())
-    items = root.findall("./channel/item")[:limit]
+    items = [it for it in root.findall("./channel/item")
+             if it.findtext("link", "").rstrip("/").rsplit("/", 1)[-1] not in SAMPLE_SLUGS][:limit]
     lines = []
     for it in items:
         title = it.findtext("title", "").strip()
         link = it.findtext("link", "").strip()
         when = dt.datetime.strptime(it.findtext("pubDate", "")[:16], "%a, %d %b %Y").strftime("%b %d, %Y")
         lines.append(f"- [{title}]({link}) <sub>· {when}</sub>")
-    block = "\n".join(lines) if lines else "_Nothing published yet._"
+    # the whole section (heading included) only appears once there are real posts
+    block = ("### Writing\n\n" + "\n".join(lines) + "\n") if lines else ""
     path = os.path.join(ROOT, "README.md")
     readme = open(path, encoding="utf-8").read()
-    new = re.sub(r"(<!-- WRITING:START -->\n).*?(\n<!-- WRITING:END -->)", lambda m: m.group(1) + block + m.group(2), readme, flags=re.S)
+    new = re.sub(r"(<!-- WRITING:START -->\n).*?(<!-- WRITING:END -->)", lambda m: m.group(1) + block + m.group(2), readme, flags=re.S)
     if new != readme:
         open(path, "w", encoding="utf-8").write(new)
     print(f"writing: {len(lines)} post(s){' (README updated)' if new != readme else ''}")
