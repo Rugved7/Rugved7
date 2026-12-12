@@ -19,9 +19,9 @@ I'm a backend engineer. I like the parts of a system nobody sees until they brea
 - **On the side** · developer tools and infrastructure in Go.
 
 <!-- QUOTE:START -->
-> *Simplicity is prerequisite for reliability.*
+> *Everything fails, all the time.*
 >
-> <sub>— Edsger W. Dijkstra, EWD498, 1975</sub>
+> <sub>— Werner Vogels, CTO, Amazon</sub>
 <!-- QUOTE:END -->
 
 ### Selected work
