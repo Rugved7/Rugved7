@@ -19,9 +19,9 @@ I'm a backend engineer. I like the parts of a system nobody sees until they brea
 - **On the side** · developer tools and infrastructure in Go.
 
 <!-- QUOTE:START -->
-> *Everything fails, all the time.*
+> *Data dominates. If you&#x27;ve chosen the right data structures and organized things well, the algorithms will almost always be self-evident.*
 >
-> <sub>— Werner Vogels, CTO, Amazon</sub>
+> <sub>— Rob Pike, Notes on Programming in C, 1989</sub>
 <!-- QUOTE:END -->
 
 ### Selected work
