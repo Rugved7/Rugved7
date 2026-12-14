@@ -19,9 +19,9 @@ I'm a backend engineer. I like the parts of a system nobody sees until they brea
 - **On the side** · developer tools and infrastructure in Go.
 
 <!-- QUOTE:START -->
-> *Data dominates. If you&#x27;ve chosen the right data structures and organized things well, the algorithms will almost always be self-evident.*
+> *We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil.*
 >
-> <sub>— Rob Pike, Notes on Programming in C, 1989</sub>
+> <sub>— Donald Knuth, Structured Programming with go to Statements, 1974</sub>
 <!-- QUOTE:END -->
 
 ### Selected work
