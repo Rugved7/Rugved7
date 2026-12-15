@@ -19,9 +19,9 @@ I'm a backend engineer. I like the parts of a system nobody sees until they brea
 - **On the side** · developer tools and infrastructure in Go.
 
 <!-- QUOTE:START -->
-> *We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil.*
+> *There are only two hard things in Computer Science: cache invalidation and naming things.*
 >
-> <sub>— Donald Knuth, Structured Programming with go to Statements, 1974</sub>
+> <sub>— Phil Karlton</sub>
 <!-- QUOTE:END -->
 
 ### Selected work
