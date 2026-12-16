@@ -19,9 +19,9 @@ I'm a backend engineer. I like the parts of a system nobody sees until they brea
 - **On the side** · developer tools and infrastructure in Go.
 
 <!-- QUOTE:START -->
-> *There are only two hard things in Computer Science: cache invalidation and naming things.*
+> *All problems in computer science can be solved by another level of indirection.*
 >
-> <sub>— Phil Karlton</sub>
+> <sub>— David Wheeler</sub>
 <!-- QUOTE:END -->
 
 ### Selected work
