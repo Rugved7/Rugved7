@@ -17,7 +17,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 LOGIN = "Rugved7"
-RSS = "https://rugved-batcave.vercel.app/rss.xml"
+RSS = "https://rugved.pages.dev/rss.xml"
 # Placeholder posts that shipped with the site template; never listed on the profile.
 SAMPLE_SLUGS = {"connection-pool-lying", "zero-downtime-deploys", "rate-limiting-token-bucket"}
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
