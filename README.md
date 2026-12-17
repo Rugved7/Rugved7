@@ -48,7 +48,7 @@ I'm a backend engineer. I like the parts of a system nobody sees until they brea
 
 **Recent commits**
 
-<a href="https://github.com/Rugved7/Fintrack-AI"><b>Fintrack-AI</b></a> <sub>· Jun 2026</sub><br><a href="https://github.com/Rugved7/Fintrack-AI/commit/60ea45ee7b65bcb0c6d189c19c366cc64473a185"><sub>(init): Project setup done -&gt; moving to backend</sub></a><br><br><a href="https://github.com/Rugved7/Distributed-Algorithmic-Trading-Simulator"><b>Distributed-Algorithmic-Trading-Simulator</b></a> <sub>· Mar 2026</sub><br><a href="https://github.com/Rugved7/Distributed-Algorithmic-Trading-Simulator/commit/ef334d3b78f5df8cb623b0131e039d57d8bfae26"><sub>feat: Implement JdbcStrategyRepository for strategy management</sub></a><br><br><a href="https://github.com/Rugved7/UPI-Payments-app"><b>UPI-Payments-app</b></a> <sub>· Mar 2026</sub><br><a href="https://github.com/Rugved7/UPI-Payments-app/commit/0decb5bea78df3411b0111c62f5328a7ccc2de33"><sub>added the QR code generation and scanning QR feature</sub></a><br><br><a href="https://github.com/Rugved7/collaborative-code-review"><b>collaborative-code-review</b></a> <sub>· Mar 2026</sub><br><a href="https://github.com/Rugved7/collaborative-code-review/commit/e94fab4897f65ede67ee9cd09be1ada9ae8ba755"><sub>added docs</sub></a>
+<a href="https://github.com/Rugved7/rugved"><b>rugved</b></a> <sub>· Dec 2026</sub><br><a href="https://github.com/Rugved7/rugved/commit/07d966e249ec0f99c6e5e0229118e5410e7d4d9b"><sub>Redesign portfolio: pixel-art home, products, about, writing</sub></a><br><br><a href="https://github.com/Rugved7/Fintrack-AI"><b>Fintrack-AI</b></a> <sub>· Jun 2026</sub><br><a href="https://github.com/Rugved7/Fintrack-AI/commit/60ea45ee7b65bcb0c6d189c19c366cc64473a185"><sub>(init): Project setup done -&gt; moving to backend</sub></a><br><br><a href="https://github.com/Rugved7/Distributed-Algorithmic-Trading-Simulator"><b>Distributed-Algorithmic-Trading-Simulator</b></a> <sub>· Mar 2026</sub><br><a href="https://github.com/Rugved7/Distributed-Algorithmic-Trading-Simulator/commit/ef334d3b78f5df8cb623b0131e039d57d8bfae26"><sub>feat: Implement JdbcStrategyRepository for strategy management</sub></a><br><br><a href="https://github.com/Rugved7/UPI-Payments-app"><b>UPI-Payments-app</b></a> <sub>· Mar 2026</sub><br><a href="https://github.com/Rugved7/UPI-Payments-app/commit/0decb5bea78df3411b0111c62f5328a7ccc2de33"><sub>added the QR code generation and scanning QR feature</sub></a>
 
 </td>
 </tr></table>
@@ -62,6 +62,10 @@ I'm a backend engineer. I like the parts of a system nobody sees until they brea
 </picture>
 
 <!-- WRITING:START -->
+### Writing
+
+- [Same Error, Different Time: How a Login Page Leaks Your Users](https://rugved.pages.dev/blog/login-timing-leak) <sub>· Dec 17, 2026</sub>
+- [Refresh Tokens: Rotation and Reuse Detection](https://rugved.pages.dev/blog/refresh-token-rotation) <sub>· Dec 17, 2026</sub>
 <!-- WRITING:END -->
 
 ### Activity
