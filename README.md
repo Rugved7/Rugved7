@@ -19,9 +19,9 @@ I'm a backend engineer. I like the parts of a system nobody sees until they brea
 - **On the side** · developer tools and infrastructure in Go.
 
 <!-- QUOTE:START -->
-> *All problems in computer science can be solved by another level of indirection.*
+> *Adding manpower to a late software project makes it later.*
 >
-> <sub>— David Wheeler</sub>
+> <sub>— Fred Brooks, The Mythical Man-Month, 1975</sub>
 <!-- QUOTE:END -->
 
 ### Selected work
