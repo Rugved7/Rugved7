@@ -4,11 +4,11 @@
 </picture>
 
 <samp>
-  <a href="https://rugved-batcave.vercel.app">portfolio</a> ·
+  <a href="https://rugved.pages.dev">portfolio</a> ·
   <a href="https://www.linkedin.com/in/rugved-agasti-09350121b/">linkedin</a> ·
   <a href="https://x.com/Rugved_03">x</a> ·
   <a href="mailto:rugvedagasti7@gmail.com">email</a> ·
-  <a href="https://rugved-batcave.vercel.app/Rugved_Agasti_Resume.pdf">résumé</a>
+  <a href="https://rugved.pages.dev/Rugved_Agasti_Resume.pdf">résumé</a>
 </samp>
 
 
