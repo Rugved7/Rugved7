@@ -19,9 +19,9 @@ I'm a backend engineer. I like the parts of a system nobody sees until they brea
 - **On the side** · developer tools and infrastructure in Go.
 
 <!-- QUOTE:START -->
-> *A distributed system is one in which the failure of a computer you didn&#x27;t even know existed can render your own computer unusable.*
+> *Simplicity is prerequisite for reliability.*
 >
-> <sub>— Leslie Lamport, email to a DEC SRC bulletin board, 1987</sub>
+> <sub>— Edsger W. Dijkstra, EWD498, 1975</sub>
 <!-- QUOTE:END -->
 
 ### Selected work
