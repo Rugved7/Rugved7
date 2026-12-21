@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="TabDepot: Too many tabs? Every open tab becomes a big card in one clean grid. Alt+Q, type two letters, Enter. Chrome, Brave and Edge. No account, no tracking.">
+<rect x="0.5" y="0.5" width="559" height="229" rx="14" fill="#151b23" stroke="#30363d"/>
+<text x="28" y="42" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="1.5" fill="#5fd1b3">BROWSER EXTENSION</text>
+<text x="28" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#e6edf3">TabDepot</text>
+<text x="532" y="82" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9198a1">tabdepot.pages.dev ↗</text>
+<text x="28" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" fill="#9198a1">Too many tabs? Every open tab becomes a big card in one</text>
+<text x="28" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" fill="#9198a1">clean grid. Alt+Q, type two letters, Enter. Chrome, Brave</text>
+<text x="28" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" fill="#9198a1">and Edge. No account, no tracking.</text>
+<rect x="28" y="186" width="94" height="24" rx="12" fill="none" stroke="#30363d"/><text x="75" y="202" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9198a1">TypeScript</text><rect x="130" y="186" width="101" height="24" rx="12" fill="none" stroke="#30363d"/><text x="181" y="202" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9198a1">Chrome APIs</text>
+</svg>

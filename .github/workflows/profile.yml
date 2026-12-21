@@ -17,21 +17,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build stats cards and refresh the Writing section
+      - name: Build contribution charts, blog cards and the quote
         run: python3 .github/scripts/profile.py build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Commit README if the post list changed
+      - name: Commit README if the quote or posts changed
         run: |
           if ! git diff --quiet README.md; then
             git config user.name  "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Update writing list" README.md
+            git commit -m "Update quote and writing" README.md
             git push
           fi
 
-      - name: Publish stats cards to the output branch
+      - name: Publish charts and cards to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
