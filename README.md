@@ -20,7 +20,7 @@
 <br>
 
 <!-- QUOTE:START -->
-<p align="center"><i>“Talk is cheap. Show me the code.”</i><br><sub>— Linus Torvalds, Linux kernel mailing list, 2000</sub></p>
+<p align="center"><i>“Simplicity is prerequisite for reliability.”</i><br><sub>— Edsger W. Dijkstra, EWD498, 1975</sub></p>
 <!-- QUOTE:END -->
 
 <br>
