@@ -20,7 +20,7 @@
 <br>
 
 <!-- QUOTE:START -->
-<p align="center"><i>“Simplicity is prerequisite for reliability.”</i><br><sub>— Edsger W. Dijkstra, EWD498, 1975</sub></p>
+<p align="center"><i>“Programs must be written for people to read, and only incidentally for machines to execute.”</i><br><sub>— Harold Abelson, Structure and Interpretation of Computer Programs, 1985</sub></p>
 <!-- QUOTE:END -->
 
 <br>
