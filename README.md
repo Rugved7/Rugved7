@@ -20,7 +20,7 @@
 <br>
 
 <!-- QUOTE:START -->
-<p align="center"><i>“Programs must be written for people to read, and only incidentally for machines to execute.”</i><br><sub>— Harold Abelson, Structure and Interpretation of Computer Programs, 1985</sub></p>
+<p align="center"><i>“There are only two hard things in Computer Science: cache invalidation and naming things.”</i><br><sub>— Phil Karlton</sub></p>
 <!-- QUOTE:END -->
 
 <br>
