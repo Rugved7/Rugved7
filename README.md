@@ -20,7 +20,7 @@
 <br>
 
 <!-- QUOTE:START -->
-<p align="center"><i>“There are only two hard things in Computer Science: cache invalidation and naming things.”</i><br><sub>— Phil Karlton</sub></p>
+<p align="center"><i>“Adding manpower to a late software project makes it later.”</i><br><sub>— Fred Brooks, The Mythical Man-Month, 1975</sub></p>
 <!-- QUOTE:END -->
 
 <br>
