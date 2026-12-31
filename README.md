@@ -20,7 +20,7 @@
 <br>
 
 <!-- QUOTE:START -->
-<p align="center"><i>“Clear is better than clever.”</i><br><sub>— Rob Pike, Go Proverbs, 2015</sub></p>
+<p align="center"><i>“The most dangerous phrase in the language is: we&#x27;ve always done it this way.”</i><br><sub>— Grace Hopper</sub></p>
 <!-- QUOTE:END -->
 
 <br>
