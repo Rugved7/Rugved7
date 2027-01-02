@@ -20,7 +20,7 @@
 <br>
 
 <!-- QUOTE:START -->
-<p align="center"><i>“The most dangerous phrase in the language is: we&#x27;ve always done it this way.”</i><br><sub>— Grace Hopper</sub></p>
+<p align="center"><i>“Bad programmers worry about the code. Good programmers worry about data structures and their relationships.”</i><br><sub>— Linus Torvalds, 2006</sub></p>
 <!-- QUOTE:END -->
 
 <br>
